@@ -1,0 +1,75 @@
+package ru.yarigo.inventorizer.core.web.controller;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import ru.yarigo.inventorizer.core.service.item.ItemService;
+import ru.yarigo.inventorizer.core.web.dto.item.ItemCreateRequest;
+import ru.yarigo.inventorizer.core.web.dto.item.ItemPatchRequest;
+import ru.yarigo.inventorizer.core.web.dto.item.ItemResponse;
+import ru.yarigo.inventorizer.core.web.dto.item.ItemUpdateRequest;
+
+import java.net.URI;
+import java.util.List;
+
+@RestController
+@Validated
+@RequiredArgsConstructor
+@RequestMapping("api/items")
+public class ItemController {
+    private final ItemService itemService;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ItemResponse> findById(@PathVariable @Min(1) Long id) {
+        return ResponseEntity.ok().body(itemService.findById(id));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ItemResponse>> findItems(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String description,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Long locationId) {
+        List<ItemResponse> items = itemService.findItemsByExample(name, description, categoryId, locationId);
+        return ResponseEntity.ok().body(items);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable @Min(1) Long id) {
+        itemService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping
+    public ResponseEntity<ItemResponse> post(@RequestBody @Valid ItemCreateRequest itemCreateRequest) {
+        ItemResponse item = itemService.create(itemCreateRequest);
+
+        URI itemUri = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(item.id())
+                .toUri();
+
+        return ResponseEntity.created(itemUri).body(item);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ItemResponse> put(
+            @RequestBody @Valid ItemUpdateRequest itemUpdateRequest,
+            @PathVariable @Min(1) Long id) {
+        ItemResponse item = itemService.update(itemUpdateRequest, id);
+        return ResponseEntity.ok().body(item);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ItemResponse> patch(
+            @RequestBody @Valid ItemPatchRequest itemPatchRequest,
+            @PathVariable @Min(1) Long id) {
+        ItemResponse item = itemService.patch(itemPatchRequest, id);
+        return ResponseEntity.ok().body(item);
+    }
+}
