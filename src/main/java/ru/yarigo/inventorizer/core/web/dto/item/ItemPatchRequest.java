@@ -1,5 +1,5 @@
 package ru.yarigo.inventorizer.core.web.dto.item;
 
-public record ItemPatchRequest( String name,
+public record ItemPatchRequest(String name,
                                String description) {
 }

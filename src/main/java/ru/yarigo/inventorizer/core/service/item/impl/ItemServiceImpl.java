@@ -22,6 +22,7 @@ import ru.yarigo.inventorizer.core.exception.EntityNotFoundException;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Transactional
@@ -31,12 +32,12 @@ public class ItemServiceImpl implements ItemService {
     private final LocationRepository locationRepository;
     private final CategoryRepository categoryRepository;
 
-    private Location findLocationById(Long id) {
+    private Location findLocationById(UUID id) {
         return locationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Location with id " + id + " not found"));
     }
 
-    private Category findCategoryById(Long id) {
+    private Category findCategoryById(UUID id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Category with id " + id + " not found"));
     }
@@ -59,14 +60,14 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public ItemResponse findById(Long id) {
+    public ItemResponse findById(UUID id) {
         return itemRepository.findById(id)
                 .map(ItemMapper::toItemResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
     }
 
     @Override
-    public List<ItemResponse> findItemsByExample(String name, String description, Long categoryId, Long locationId) {
+    public List<ItemResponse> findItemsByExample(String name, String description, UUID categoryId, UUID locationId) {
         Item probe = new Item();
 
         if (StringUtils.isNotBlank(name)) probe.setName(name);
@@ -83,18 +84,18 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional
     @Override
-    public void deleteById(Long id) {
+    public void deleteById(UUID id) {
         itemRepository.detachDeleteById(id);
     }
 
     @Transactional
     @Override
-    public ItemResponse update(ItemUpdateRequest item, Long id) {
+    public ItemResponse update(ItemUpdateRequest item, UUID id) {
         Item itm = itemRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
 
-        Long locationId = itm.getLocation().getId();
-        Long categoryId = itm.getCategory().getId();
+        UUID locationId = itm.getLocation().getId();
+        UUID categoryId = itm.getCategory().getId();
 
         Optional<Item> duplicate = itemRepository.findByNameAndCategoryIdAndLocationId(item.name(), categoryId, locationId);
         if (duplicate.isPresent() && !duplicate.get().getId().equals(itm.getId())) {
@@ -111,12 +112,12 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional
     @Override
-    public ItemResponse patch(ItemPatchRequest item, Long id) {
+    public ItemResponse patch(ItemPatchRequest item, UUID id) {
         Item itm = itemRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
 
-        Long locationId = itm.getLocation().getId();
-        Long categoryId = itm.getCategory().getId();
+        UUID locationId = itm.getLocation().getId();
+        UUID categoryId = itm.getCategory().getId();
 
         if (StringUtils.isNotBlank(item.name())) {
             Optional<Item> duplicate = itemRepository.findByNameAndCategoryIdAndLocationId(item.name(), categoryId, locationId);

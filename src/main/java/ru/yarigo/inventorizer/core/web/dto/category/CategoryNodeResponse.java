@@ -1,6 +1,8 @@
 package ru.yarigo.inventorizer.core.web.dto.category;
 
-public record CategoryNodeResponse(Long id,
+import java.util.UUID;
+
+public record CategoryNodeResponse(UUID id,
                                    String name,
-                                   Long parentId) {
+                                   UUID parentId) {
 }

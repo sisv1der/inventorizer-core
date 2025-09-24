@@ -1,7 +1,7 @@
 package ru.yarigo.inventorizer.core.web.controller;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -14,6 +14,7 @@ import ru.yarigo.inventorizer.core.web.dto.category.CategoryUpdateRequest;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -28,7 +29,7 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CategoryNodeResponse> getById(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<CategoryNodeResponse> getById(@PathVariable @NotNull UUID id) {
         return ResponseEntity.ok().body(categoryService.getNode(id));
     }
 
@@ -46,13 +47,14 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CategoryNodeResponse> update(@PathVariable @Min(1) Long id, @RequestBody @Valid CategoryUpdateRequest request) {
+    public ResponseEntity<CategoryNodeResponse> update(@PathVariable @NotNull UUID id,
+                                                       @RequestBody @Valid CategoryUpdateRequest request) {
         CategoryNodeResponse cat = categoryService.updateNode(id, request);
         return ResponseEntity.ok().body(cat);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<Void> delete(@PathVariable @NotNull UUID id) {
         categoryService.deleteNode(id);
         return ResponseEntity.noContent().build();
     }

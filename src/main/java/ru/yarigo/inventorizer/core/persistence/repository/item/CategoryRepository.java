@@ -6,14 +6,15 @@ import org.springframework.stereotype.Repository;
 import ru.yarigo.inventorizer.core.persistence.model.item.Category;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface CategoryRepository extends Neo4jRepository<Category, Long> {
+public interface CategoryRepository extends Neo4jRepository<Category, UUID> {
     @Query("""
     MATCH (c:Category {name: $name})-[:CHILD_OF]->(p:Category {id: $parentId})
     RETURN c
     """)
-    Optional<Category> findByNameAndParentId(String name, Long parentId);
+    Optional<Category> findByNameAndParentId(String name, UUID parentId);
 
     @Query("""
     MATCH (c:Category)
@@ -29,11 +30,11 @@ public interface CategoryRepository extends Neo4jRepository<Category, Long> {
         AND NOT (c)<-[:IN_CATEGORY]-()
     DETACH DELETE c
     """)
-    Optional<Category> hasIncomingRelations(Long id);
+    Optional<Category> hasIncomingRelations(UUID id);
 
     @Query("""
     MATCH (c:Category)
     DETACH DELETE
     """)
-    void detachDeleteById(Long id);
+    void detachDeleteById(UUID id);
 }

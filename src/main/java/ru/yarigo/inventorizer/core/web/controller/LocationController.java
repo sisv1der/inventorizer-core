@@ -1,7 +1,7 @@
 package ru.yarigo.inventorizer.core.web.controller;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -15,6 +15,7 @@ import ru.yarigo.inventorizer.core.web.dto.location.LocationUpdateRequest;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
@@ -29,7 +30,7 @@ public class LocationController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LocationNodeResponse> getById(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<LocationNodeResponse> getById(@PathVariable @NotNull UUID id) {
         return ResponseEntity.ok().body(locationService.getNode(id));
     }
 
@@ -47,19 +48,21 @@ public class LocationController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<LocationNodeResponse> update(@PathVariable @Min(1) Long id, @RequestBody @Valid LocationUpdateRequest request) {
+    public ResponseEntity<LocationNodeResponse> update(@PathVariable @NotNull UUID id,
+                                                       @RequestBody @Valid LocationUpdateRequest request) {
         LocationNodeResponse loc = locationService.updateNode(id, request);
         return ResponseEntity.ok().body(loc);
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<LocationNodeResponse> patch(@PathVariable @Min(1) Long id, @RequestBody @Valid LocationPatchRequest request) {
+    public ResponseEntity<LocationNodeResponse> patch(@PathVariable @NotNull UUID id,
+                                                      @RequestBody @Valid LocationPatchRequest request) {
         LocationNodeResponse loc = locationService.patchNode(id, request);
         return ResponseEntity.ok().body(loc);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<Void> delete(@PathVariable @NotNull UUID id) {
         locationService.deleteNode(id);
         return ResponseEntity.noContent().build();
     }

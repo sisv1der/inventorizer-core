@@ -1,7 +1,9 @@
 package ru.yarigo.inventorizer.core.web.dto.location;
 
-public record LocationNodeResponse(Long id,
+import java.util.UUID;
+
+public record LocationNodeResponse(UUID id,
                                    String name,
                                    String description,
-                                   Long parentId) {
+                                   UUID parentId) {
 }

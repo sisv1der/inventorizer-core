@@ -14,6 +14,7 @@ import ru.yarigo.inventorizer.core.web.dto.category.CategoryNodeResponse;
 import ru.yarigo.inventorizer.core.web.dto.category.CategoryUpdateRequest;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -49,7 +50,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Transactional
     @Override
-    public void deleteNode(Long id) {
+    public void deleteNode(UUID id) {
         if (categoryRepository.hasIncomingRelations(id).isPresent()) {
             throw new EntityExistsException("Cannot delete node with incoming relation with id " + id);
         }
@@ -57,7 +58,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryNodeResponse getNode(Long id) {
+    public CategoryNodeResponse getNode(UUID id) {
         return categoryRepository.findById(id)
                 .map(categoryMapper::toCategoryNodeResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Category with id " + id + " not found")
@@ -73,11 +74,11 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Transactional
     @Override
-    public CategoryNodeResponse updateNode(Long id, CategoryUpdateRequest category) {
+    public CategoryNodeResponse updateNode(UUID id, CategoryUpdateRequest category) {
         Category cat = categoryRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Category with id " + id + " not found"));
 
-        Long parentId = cat.getParent().map(Category::getId).orElse(null);
+        UUID parentId = cat.getParent().map(Category::getId).orElse(null);
         boolean exists = parentId != null
                 ? categoryRepository.findByNameAndParentId(category.name(), parentId).isPresent()
                 : categoryRepository.findByNameAndParentIsNull(category.name()).isPresent();

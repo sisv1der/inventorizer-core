@@ -6,14 +6,15 @@ import org.springframework.stereotype.Repository;
 import ru.yarigo.inventorizer.core.persistence.model.item.Location;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface LocationRepository extends Neo4jRepository<Location, Long> {
+public interface LocationRepository extends Neo4jRepository<Location, UUID> {
     @Query("""
     MATCH (l:Location {name: $name})-[:CHILD_OF]->(p:Location {id: $parentId})
     RETURN l
     """)
-    Optional<Location> findByNameAndParentId(String name, Long parentId);
+    Optional<Location> findByNameAndParentId(String name, UUID parentId);
 
     @Query("""
     MATCH (l:Location)
@@ -29,11 +30,11 @@ public interface LocationRepository extends Neo4jRepository<Location, Long> {
         AND NOT (l)<-[:IN_LOCATION]-()
     RETURN l
     """)
-    Optional<Location> hasIncomingRelations(Long id);
+    Optional<Location> hasIncomingRelations(UUID id);
 
     @Query("""
     MATCH (l:Location)
     DETACH DELETE l
     """)
-    void detachDeleteById(Long id);
+    void detachDeleteById(UUID id);
 }

@@ -1,7 +1,7 @@
 package ru.yarigo.inventorizer.core.web.controller;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -15,6 +15,7 @@ import ru.yarigo.inventorizer.core.web.dto.item.ItemUpdateRequest;
 
 import java.net.URI;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @Validated
@@ -24,7 +25,7 @@ public class ItemController {
     private final ItemService itemService;
 
     @GetMapping("/{id}")
-    public ResponseEntity<ItemResponse> findById(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<ItemResponse> findById(@PathVariable @NotNull UUID id) {
         return ResponseEntity.ok().body(itemService.findById(id));
     }
 
@@ -32,14 +33,14 @@ public class ItemController {
     public ResponseEntity<List<ItemResponse>> findItems(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String description,
-            @RequestParam(required = false) Long categoryId,
-            @RequestParam(required = false) Long locationId) {
+            @RequestParam(required = false) UUID categoryId,
+            @RequestParam(required = false) UUID locationId) {
         List<ItemResponse> items = itemService.findItemsByExample(name, description, categoryId, locationId);
         return ResponseEntity.ok().body(items);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable @Min(1) Long id) {
+    public ResponseEntity<Void> delete(@PathVariable @NotNull UUID id) {
         itemService.deleteById(id);
         return ResponseEntity.noContent().build();
     }
@@ -60,7 +61,7 @@ public class ItemController {
     @PutMapping("/{id}")
     public ResponseEntity<ItemResponse> put(
             @RequestBody @Valid ItemUpdateRequest itemUpdateRequest,
-            @PathVariable @Min(1) Long id) {
+            @PathVariable @NotNull UUID id) {
         ItemResponse item = itemService.update(itemUpdateRequest, id);
         return ResponseEntity.ok().body(item);
     }
@@ -68,7 +69,7 @@ public class ItemController {
     @PatchMapping("/{id}")
     public ResponseEntity<ItemResponse> patch(
             @RequestBody @Valid ItemPatchRequest itemPatchRequest,
-            @PathVariable @Min(1) Long id) {
+            @PathVariable @NotNull UUID id) {
         ItemResponse item = itemService.patch(itemPatchRequest, id);
         return ResponseEntity.ok().body(item);
     }

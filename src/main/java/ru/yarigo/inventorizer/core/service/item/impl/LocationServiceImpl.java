@@ -15,6 +15,7 @@ import ru.yarigo.inventorizer.core.web.dto.location.LocationPatchRequest;
 import ru.yarigo.inventorizer.core.web.dto.location.LocationUpdateRequest;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -50,7 +51,7 @@ public class LocationServiceImpl implements LocationService {
 
     @Override
     @Transactional
-    public void deleteNode(Long id) {
+    public void deleteNode(UUID id) {
         if (locationRepository.hasIncomingRelations(id).isPresent()) {
             throw new IllegalStateException("Cannot delete node with incoming relation with id " + id);
         }
@@ -59,11 +60,11 @@ public class LocationServiceImpl implements LocationService {
 
     @Override
     @Transactional
-    public LocationNodeResponse patchNode(Long id, LocationPatchRequest location) {
+    public LocationNodeResponse patchNode(UUID id, LocationPatchRequest location) {
         Location loc = locationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with id " + id + " not found"));
 
-        Long parentId = loc.getParent().map(Location::getId).orElse(null);
+        UUID parentId = loc.getParent().map(Location::getId).orElse(null);
         boolean exists = location.name() != null && (
                 parentId != null
                         ? locationRepository.findByNameAndParentId(location.name(), parentId).isPresent()
@@ -79,7 +80,7 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
-    public LocationNodeResponse getNode(Long id) {
+    public LocationNodeResponse getNode(UUID id) {
         return locationRepository.findById(id)
                 .map(locationMapper::toLocationNodeResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with id " + id + " not found")
@@ -96,11 +97,11 @@ public class LocationServiceImpl implements LocationService {
 
     @Override
     @Transactional
-    public LocationNodeResponse updateNode(Long id, LocationUpdateRequest location) {
+    public LocationNodeResponse updateNode(UUID id, LocationUpdateRequest location) {
         Location loc = locationRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with id " + id + " not found"));
 
-        Long parentId = loc.getParent().map(Location::getId).orElse(null);
+        UUID parentId = loc.getParent().map(Location::getId).orElse(null);
         boolean exists = parentId != null
                 ? locationRepository.findByNameAndParentId(location.name(), parentId).isPresent()
                 : locationRepository.findByNameAndParentIsNull(location.name()).isPresent();

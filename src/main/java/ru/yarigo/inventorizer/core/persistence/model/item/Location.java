@@ -4,12 +4,12 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Id;
 import org.springframework.data.neo4j.core.schema.Node;
 import org.springframework.data.neo4j.core.schema.Relationship;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Node("Location")
 @Data
@@ -18,10 +18,9 @@ import java.util.Optional;
 @ToString(onlyExplicitlyIncluded = true)
 public class Location {
     @Id
-    @GeneratedValue
     @EqualsAndHashCode.Include
     @ToString.Include
-    private Long id;
+    private UUID id = UUID.randomUUID();
 
     @ToString.Include
     private String name;
