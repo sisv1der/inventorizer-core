@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>ru.yarigo</groupId>
-	<artifactId>inventorizer.core</artifactId>
+	<artifactId>inventorizer-core</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>inventorizer.core</name>
-	<description>Demo project for Spring Boot</description>
+	<name>Inventorizer Core Module</name>
+	<description/>
 	<url/>
 	<licenses>
 		<license/>
