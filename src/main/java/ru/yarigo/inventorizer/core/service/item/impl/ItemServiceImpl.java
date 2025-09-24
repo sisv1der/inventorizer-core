@@ -28,7 +28,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ItemServiceImpl implements ItemService {
     private final ItemRepository itemRepository;
-    private final ItemMapper itemMapper;
     private final LocationRepository locationRepository;
     private final CategoryRepository categoryRepository;
 
@@ -56,13 +55,13 @@ public class ItemServiceImpl implements ItemService {
 
         itemRepository.save(itm);
 
-        return itemMapper.toItemResponse(itm);
+        return ItemMapper.toItemResponse(itm);
     }
 
     @Override
     public ItemResponse findById(Long id) {
         return itemRepository.findById(id)
-                .map(itemMapper::toItemResponse)
+                .map(ItemMapper::toItemResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
     }
 
@@ -78,7 +77,7 @@ public class ItemServiceImpl implements ItemService {
         Example<Item> example = Example.of(probe);
 
         return itemRepository.findAll(example).stream()
-                .map(itemMapper::toItemResponse)
+                .map(ItemMapper::toItemResponse)
                 .toList();
     }
 
@@ -107,7 +106,7 @@ public class ItemServiceImpl implements ItemService {
 
         itemRepository.save(itm);
 
-        return itemMapper.toItemResponse(itm);
+        return ItemMapper.toItemResponse(itm);
     }
 
     @Transactional
@@ -131,6 +130,6 @@ public class ItemServiceImpl implements ItemService {
 
         itemRepository.save(itm);
 
-        return itemMapper.toItemResponse(itm);
+        return ItemMapper.toItemResponse(itm);
     }
 }
