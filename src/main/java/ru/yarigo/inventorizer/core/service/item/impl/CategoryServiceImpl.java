@@ -13,9 +13,7 @@ import ru.yarigo.inventorizer.core.web.dto.category.CategoryCreateRequest;
 import ru.yarigo.inventorizer.core.web.dto.category.CategoryNodeResponse;
 import ru.yarigo.inventorizer.core.web.dto.category.CategoryUpdateRequest;
 
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -58,18 +56,11 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
-    public CategoryNodeResponse getNode(UUID id) {
+    public CategoryNodeResponse findNodeById(UUID id) {
         return categoryRepository.findById(id)
                 .map(categoryMapper::toCategoryNodeResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Category with id " + id + " not found")
                 );
-    }
-
-    @Override
-    public List<CategoryNodeResponse> getAllNodes() {
-        return categoryRepository.findAll().stream()
-                .map(categoryMapper::toCategoryNodeResponse)
-                .collect(Collectors.toList());
     }
 
     @Transactional

@@ -14,9 +14,7 @@ import ru.yarigo.inventorizer.core.web.dto.location.LocationNodeResponse;
 import ru.yarigo.inventorizer.core.web.dto.location.LocationPatchRequest;
 import ru.yarigo.inventorizer.core.web.dto.location.LocationUpdateRequest;
 
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -80,18 +78,10 @@ public class LocationServiceImpl implements LocationService {
     }
 
     @Override
-    public LocationNodeResponse getNode(UUID id) {
+    public LocationNodeResponse findNodeById(UUID id) {
         return locationRepository.findById(id)
                 .map(locationMapper::toLocationNodeResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Entity with id " + id + " not found")
-                );
-    }
-
-    @Override
-    public List<LocationNodeResponse> getAllNodes() {
-        return locationRepository.findAll().stream()
-                .map(locationMapper::toLocationNodeResponse)
-                .collect(Collectors.toList()
                 );
     }
 

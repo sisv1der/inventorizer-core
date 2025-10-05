@@ -14,7 +14,6 @@ import ru.yarigo.inventorizer.core.web.dto.location.LocationPatchRequest;
 import ru.yarigo.inventorizer.core.web.dto.location.LocationUpdateRequest;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -24,14 +23,9 @@ import java.util.UUID;
 public class LocationController {
     private final LocationService locationService;
 
-    @GetMapping
-    public ResponseEntity<List<LocationNodeResponse>> getAll() {
-        return ResponseEntity.ok().body(locationService.getAllNodes());
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<LocationNodeResponse> getById(@PathVariable @NotNull UUID id) {
-        return ResponseEntity.ok().body(locationService.getNode(id));
+        return ResponseEntity.ok().body(locationService.findNodeById(id));
     }
 
     @PostMapping

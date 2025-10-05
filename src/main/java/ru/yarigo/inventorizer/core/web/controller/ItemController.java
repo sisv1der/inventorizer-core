@@ -26,7 +26,7 @@ public class ItemController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ItemResponse> findById(@PathVariable @NotNull UUID id) {
-        return ResponseEntity.ok().body(itemService.findById(id));
+        return ResponseEntity.ok().body(itemService.findNodeById(id));
     }
 
     @GetMapping
@@ -41,13 +41,13 @@ public class ItemController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable @NotNull UUID id) {
-        itemService.deleteById(id);
+        itemService.deleteNode(id);
         return ResponseEntity.noContent().build();
     }
 
     @PostMapping
     public ResponseEntity<ItemResponse> post(@RequestBody @Valid ItemCreateRequest itemCreateRequest) {
-        ItemResponse item = itemService.create(itemCreateRequest);
+        ItemResponse item = itemService.createNode(itemCreateRequest);
 
         URI itemUri = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -62,7 +62,7 @@ public class ItemController {
     public ResponseEntity<ItemResponse> put(
             @RequestBody @Valid ItemUpdateRequest itemUpdateRequest,
             @PathVariable @NotNull UUID id) {
-        ItemResponse item = itemService.update(itemUpdateRequest, id);
+        ItemResponse item = itemService.updateNode(id, itemUpdateRequest);
         return ResponseEntity.ok().body(item);
     }
 
@@ -70,7 +70,7 @@ public class ItemController {
     public ResponseEntity<ItemResponse> patch(
             @RequestBody @Valid ItemPatchRequest itemPatchRequest,
             @PathVariable @NotNull UUID id) {
-        ItemResponse item = itemService.patch(itemPatchRequest, id);
+        ItemResponse item = itemService.patchNode(id, itemPatchRequest);
         return ResponseEntity.ok().body(item);
     }
 }

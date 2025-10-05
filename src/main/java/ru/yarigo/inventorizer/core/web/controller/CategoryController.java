@@ -13,7 +13,6 @@ import ru.yarigo.inventorizer.core.web.dto.category.CategoryNodeResponse;
 import ru.yarigo.inventorizer.core.web.dto.category.CategoryUpdateRequest;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -23,14 +22,9 @@ import java.util.UUID;
 public class CategoryController {
     private final CategoryService categoryService;
 
-    @GetMapping
-    public ResponseEntity<List<CategoryNodeResponse>> getAll() {
-        return ResponseEntity.ok().body(categoryService.getAllNodes());
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<CategoryNodeResponse> getById(@PathVariable @NotNull UUID id) {
-        return ResponseEntity.ok().body(categoryService.getNode(id));
+        return ResponseEntity.ok().body(categoryService.findNodeById(id));
     }
 
     @PostMapping

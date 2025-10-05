@@ -8,14 +8,7 @@ import ru.yarigo.inventorizer.core.web.dto.item.ItemUpdateRequest;
 import java.util.List;
 import java.util.UUID;
 
-public interface ItemService {
-    ItemResponse create(ItemCreateRequest item);
-
-    ItemResponse findById(UUID id);
+public interface ItemService
+        extends NodeServicePatchable <ItemCreateRequest, ItemResponse, ItemUpdateRequest, ItemPatchRequest, UUID> {
     List<ItemResponse> findItemsByExample(String name, String description, UUID categoryId, UUID locationId);
-
-    void deleteById(UUID id);
-
-    ItemResponse update(ItemUpdateRequest item, UUID id);
-    ItemResponse patch(ItemPatchRequest item, UUID id);
 }

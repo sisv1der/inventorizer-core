@@ -44,7 +44,7 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional
     @Override
-    public ItemResponse create(ItemCreateRequest item) {
+    public ItemResponse createNode(ItemCreateRequest item) {
         Category cat = findCategoryById(item.categoryId());
         Location loc = findLocationById(item.locationId());
 
@@ -60,7 +60,7 @@ public class ItemServiceImpl implements ItemService {
     }
 
     @Override
-    public ItemResponse findById(UUID id) {
+    public ItemResponse findNodeById(UUID id) {
         return itemRepository.findById(id)
                 .map(ItemMapper::toItemResponse)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
@@ -84,13 +84,13 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional
     @Override
-    public void deleteById(UUID id) {
+    public void deleteNode(UUID id) {
         itemRepository.detachDeleteById(id);
     }
 
     @Transactional
     @Override
-    public ItemResponse update(ItemUpdateRequest item, UUID id) {
+    public ItemResponse updateNode(UUID id, ItemUpdateRequest item) {
         Item itm = itemRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
 
@@ -112,7 +112,7 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional
     @Override
-    public ItemResponse patch(ItemPatchRequest item, UUID id) {
+    public ItemResponse patchNode(UUID id, ItemPatchRequest item) {
         Item itm = itemRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Item not found with id: " + id));
 
@@ -122,7 +122,7 @@ public class ItemServiceImpl implements ItemService {
         if (StringUtils.isNotBlank(item.name())) {
             Optional<Item> duplicate = itemRepository.findByNameAndCategoryIdAndLocationId(item.name(), categoryId, locationId);
             if (duplicate.isPresent() && !duplicate.get().getId().equals(itm.getId())) {
-                throw new EntityExistsException("Item with name " + item.name() + " already exists in location " + locationId);
+                throw new EntityExistsException("Item with name " + item.name() + " already exists in location " + locationId + " and category " + categoryId);
             }
         }
 
